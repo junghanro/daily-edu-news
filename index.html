@@ -27,10 +27,12 @@
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size: 16px; line-height: 1.7;
-    word-break: keep-all;
+    word-break: keep-all;          /* 단어 중간에서 끊지 않음 */
     overflow-wrap: break-word;
   }
+  /* 줄바꿈은 띄어쓰기에서만. 숫자+다음 단어는 nbsp로 묶어 둠 (text-wrap: balance 사용 안 함) */
   .k { display: inline; }
+
 
   /* ── 상단 ── */
   .masthead { background: var(--navy); color: #fff; padding: 26px 0 34px; }
@@ -142,7 +144,7 @@
   .btn::after { content: " →"; color: var(--hl); }
   .btn:active { background: #0d1830; }
 
-  /* ── 역사 속 오늘 ── */
+  /* ── 역사 속 오늘 (한 건짜리 작은 카드) ── */
   section.hist { --c: var(--c-hist); }
   .hcard { display: flex; gap: 14px; align-items: flex-start; background: #f2f8fa; }
   .hcard .year {
@@ -164,6 +166,7 @@
   footer .contact { margin: 0 0 8px; }
   footer .contact a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--hl); }
 </style>
+</head>
 <body>
 
 <div class="masthead">
@@ -173,7 +176,7 @@
       <span class="slogan">Smarter Edu-Tech, Wiser Humans</span>
     </div>
     <div class="dateline">
-      <p class="date">2026년 12월 4일 금요일</p>
+      <p class="date">2026년 12월 7일 월요일</p>
     </div>
     <h1>오늘의 <em>교육 뉴스</em></h1>
   </div>
@@ -181,440 +184,375 @@
 
 <div class="wrap">
 
-  <div class="top3">
+      <div class="top3">
     <h2>오늘의 핵심 3가지</h2>
     <ol>
-      <li><span><span class="k">2027년 교육부 예산</span> <span class="k">119조 2288억&nbsp;원 확정…</span> <span class="k">지방국립대 신입생 등록금 전액 지원</span></span></li>
-      <li><span><span class="k">2027학년도 수능 성적표,</span> <span class="k">12월&nbsp;11일 배부…</span> <span class="k">원서 낸 곳에서 받는다</span></span></li>
-      <li><span><span class="k">수능 4교시 답안지 실수로</span> <span class="k">'전 과목 0점'…</span> <span class="k">답안지를 나누자는 목소리</span></span></li>
+      <li><span><span class="k">대학생 AI 구독료,</span> <span class="k">2027년&nbsp;3월부터</span>&nbsp;<span class="k">정부·대학이 낸다</span></span></li>
+      <li><span><span class="k">수능·국가시험 규정에</span> <span class="k">'AI 금지' 없어…</span> <span class="k">기기 반입만 막는다</span></span></li>
+      <li><span><span class="k">대학 신입생 16.3%가</span>&nbsp;<span class="k">20세&nbsp;이상…</span> <span class="k">의약학계열은 삼수 이상이</span> <span class="k">재수생 첫 추월</span></span></li>
     </ol>
   </div>
 
   <ul class="jump">
-    <li><a class="exam" href="#exam"><i></i>입시·수능 <span>6</span></a></li>
-    <li><a class="eng" href="#eng"><i></i>영어교육 <span>4</span></a></li>
+    <li><a class="exam" href="#exam"><i></i>입시·수능 <span>5</span></a></li>
+    <li><a class="eng" href="#eng"><i></i>영어교육 <span>3</span></a></li>
     <li><a class="subj" href="#subj"><i></i>교과 소식 <span>5</span></a></li>
     <li><a class="ai" href="#ai"><i></i>AI 교육 <span>4</span></a></li>
     <li><a class="new" href="#new"><i></i>최신 AI 소식 <span>5</span></a></li>
   </ul>
 
   <section class="exam" id="exam">
-    <h2>입시·수능 <small>6건</small></h2>
-
+    <h2>입시·수능 <small>5건</small></h2>
     <div class="card">
-      <h3><span class="k">2027학년도 수능 성적표,</span> <span class="k">12월&nbsp;11일 배부…</span> <span class="k">원서 낸 곳에서 받는다</span></h3>
-      <div class="meta"><b>제민일보</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">11월&nbsp;19일에 치른</span> <span class="k">2027학년도 수능의 성적통지표가</span> <span class="k">12월&nbsp;11일 수험생에게 배부된다.</span></p>
+      <h3><span class="k">시험 규정에 'AI 금지' 없다…</span> <span class="k">수능·국가시험,</span> <span class="k">기기 반입만 막아</span></h3>
+      <div class="meta"><b>연합뉴스</b> · 2026.12.07</div>
+      <p class="lead"><span class="k">스마트안경·생성형 AI</span> <span class="k">부정행위가 잇따르지만,</span> <span class="k">국내 주요 시험 규정에는</span> <span class="k">AI 도구 이용 금지가</span> <span class="k">따로 적혀 있지 않다.</span></p>
       <div class="facts">
-        <span class="chip">성적표 배부 <b>12월 11일</b></span>
-        <span class="chip">온라인 발급(졸업생 등) <b>오전 9시</b></span>
-        <span class="chip">온라인 발급(재학생) <b>오후 2시</b></span>
+        <span class="chip"><b>111건</b> 2027학년도 수능 전자기기 부정행위</span>
+        <span class="chip"><b>12건</b> 국가자격시험 스마트안경 위반</span>
       </div>
       <ul class="sum">
-        <li><span class="k">재학생은 학교에서,</span> <span class="k">졸업생과 검정고시 출신은</span> <span class="k">실제로 원서를 낸 곳에서 받는다.</span></li>
-        <li><span class="k">영역·과목별 표준점수와 백분위, 등급이 적히고,</span> <span class="k">영어·한국사·제2외국어/한문은 등급만 적힌다.</span> <span class="k">한국사를 보지 않은 수험생은</span> <span class="k">성적표를 받을 수 없다.</span></li>
-        <li><span class="k">온라인 성적증명서는</span> <span class="k">12월&nbsp;11일 오후 6시부터 발급되며,</span> <span class="k">정시 반영 방식은</span> <span class="k">대학별 모집요강에서 확인해야 한다.</span></li>
+        <li><span class="k">한국지능정보사회진흥원(NIA)</span> <span class="k">보고서가</span> <span class="k">국내외 시험 규정을</span> <span class="k">비교한 결과다.</span></li>
+        <li><span class="k">2027학년도&nbsp;수능과</span> <span class="k">국가기술자격시험,</span> <span class="k">국가공무원 임용시험은</span> <span class="k">기기 반입·소지·착용</span> <span class="k">제한만 두고 있다.</span></li>
+        <li><span class="k">미국 SAT와</span> <span class="k">영국 자격시험은</span> <span class="k">외부 AI 이용 금지를</span> <span class="k">명시하고 있어,</span> <span class="k">평가체계 개편이</span> <span class="k">필요하다는 지적이다.</span></li>
       </ul>
-      <a class="btn" href="https://www.jemin.com/news/articleView.html?idxno=849639" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261207053109908" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">답안지 한 장에 두 과목…</span> <span class="k">수능 4교시 실수로</span> <span class="k">'전 과목 0점' 논란</span></h3>
-      <div class="meta"><b>한겨레</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">탐구 두 과목을</span> <span class="k">답안지 한 장에 표시하는 4교시 구조 탓에</span> <span class="k">실수로 부정행위 처리되는 수험생이 늘어,</span> <span class="k">답안지를 나눠야 한다는 지적이 나온다.</span></p>
+      <h3><span class="k">대학 신입생 6명&nbsp;중 1명</span>&nbsp;<span class="k">'20세&nbsp;이상'…</span> <span class="k">의약학계열은</span> <span class="k">삼수 이상이 재수생 첫 추월</span></h3>
+      <div class="meta"><b>노컷뉴스</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">2025년&nbsp;4년제&nbsp;대학</span> <span class="k">20세&nbsp;이상 입학생이</span> <span class="k">5만7725명으로</span>&nbsp;<span class="k">10년&nbsp;사이 가장 많았다.</span></p>
       <div class="facts">
-        <span class="chip">4교시 부정행위 처리 <b>74명 → 127명</b></span>
-        <span class="chip">전체 부정행위 <b>474건</b></span>
+        <span class="chip"><b>5만7725명</b> 2025년 20세 이상 입학생</span>
+        <span class="chip"><b>16.3%</b> 전체 입학생 중 비율</span>
+        <span class="chip"><b>5267명</b> 의약학계열 20세 이상</span>
       </div>
       <ul class="sum">
-        <li><span class="k">한 수험생은 종료 30초쯤 전</span> <span class="k">2과목 답을 고치려다</span> <span class="k">시간이 끝난 1과목 칸에 수정테이프를 그어</span> <span class="k">퇴장당했고, 모든 과목이 0점 처리됐다.</span></li>
-        <li><span class="k">가족은 일부러 한 부정행위와</span> <span class="k">실수하기 쉬운 구조에서 생긴 일을</span> <span class="k">똑같이 처벌하는 게</span> <span class="k">공정하냐고 묻고 있다.</span></li>
-        <li><span class="k">교육부는 답안지를 나누면</span> <span class="k">채점 기간이 늘어난다는 입장이며,</span> <span class="k">2027학년도 수능은</span> <span class="k">선택과목 체제로 치른 마지막 시험이었다.</span></li>
+        <li><span class="k">종로학원이</span> <span class="k">교육통계연보를</span> <span class="k">분석한 자료다.</span></li>
+        <li><span class="k">20세&nbsp;이상 입학생은</span> <span class="k">2016년&nbsp;3만2094명보다</span>&nbsp;<span class="k">79.9%&nbsp;늘었다.</span></li>
+        <li><span class="k">의약학계열에서는</span> <span class="k">20세&nbsp;이상(5267명)이</span>&nbsp;<span class="k">19세(4978명)를</span>&nbsp;<span class="k">처음 앞질렀고,</span> <span class="k">취업난과 재취업 수요가</span> <span class="k">원인으로 꼽혔다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203172609552" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206080300295" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">'AI 커닝' 막으려</span> <span class="k">수능 감독에</span> <span class="k">약 20억&nbsp;원 추가 투입</span></h3>
-      <div class="meta"><b>뉴스1</b> · 2026.12.04</div>
-      <p class="lead"><span class="k">교육부와 16개&nbsp;시도교육청이</span> <span class="k">2027학년도 수능에서</span> <span class="k">첨단기기 부정행위를 막으려고</span> <span class="k">약 20억&nbsp;원을 더 쓴 것으로 파악됐다.</span></p>
+      <h3><span class="k">경상국립대,</span> <span class="k">2027학년도&nbsp;정시</span> <span class="k">915명&nbsp;모집…</span> <span class="k">신입생 등록금 전액 지원</span></h3>
+      <div class="meta"><b>경남일보</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">9개&nbsp;전형으로 915명을&nbsp;뽑고,</span> <span class="k">의·약학 계열을 뺀</span> <span class="k">모든 학과 신입생이</span> <span class="k">등록금 전액을 지원받는다.</span></p>
       <div class="facts">
-        <span class="chip">추가 집행 <b>약 20억 원</b></span>
-        <span class="chip">12개 교육청 특교금 <b>5억 1777만 5000원</b></span>
-        <span class="chip">서울 지원액 <b>1억 5900만 원</b></span>
+        <span class="chip"><b>915명</b> 정시 모집</span>
+        <span class="chip"><b>9개</b> 전형</span>
+        <span class="chip"><b>2027년 1월 4~7일</b> 원서 접수</span>
       </div>
       <ul class="sum">
-        <li><span class="k">복도감독관을 더 배치하고</span> <span class="k">지우개·수정테이프·샤프심 등을</span> <span class="k">시험장에서 한꺼번에 나눠 준 비용이다.</span></li>
-        <li><span class="k">통상 수능 운영비 400억&nbsp;원의</span> <span class="k">5% 수준으로,</span> <span class="k">자체 예산이 모자란 12개&nbsp;교육청에</span> <span class="k">교육부가 특별교부금을 준다.</span></li>
-        <li><span class="k">감독 강화가 내신, 교원 임용시험,</span> <span class="k">한국사능력검정시험으로 넓어지면서</span> <span class="k">비용 부담은 더 커질 전망이다.</span></li>
+        <li><span class="k">원서는</span> <span class="k">2027년&nbsp;1월&nbsp;4일부터</span>&nbsp;<span class="k">7일까지&nbsp;받는다.</span></li>
+        <li><span class="k">2027학년도&nbsp;신입생은</span> <span class="k">정부의 '지방 국립대학</span> <span class="k">전액 장학금'</span> <span class="k">첫 수혜 대상이다.</span></li>
+        <li><span class="k">의예과·수의예과·약학과를</span> <span class="k">뺀 모든 모집단위가</span> <span class="k">혜택을 받는다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261204050117938" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206200345732" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">여당 'AI 부정시험 근절 특위' 첫 회의…</span> <span class="k">"응시 제한 10년, 국가시험 전체로"</span></h3>
-      <div class="meta"><b>세계일보</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">더불어민주당 특위가</span> <span class="k">12월&nbsp;3일 첫 회의에서</span> <span class="k">수능에 도입하려는 '응시 자격 정지 10년'을</span> <span class="k">다른 국가시험에도 넓히는 방안을 논의했다.</span></p>
+      <h3><span class="k">한국IB교육학회</span> <span class="k">"수능에 서·논술형 넣고</span> <span class="k">절대평가로 바꿔야"</span></h3>
+      <div class="meta"><b>대구일보</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">학회가</span> <span class="k">국가교육발전계획 시안에</span> <span class="k">수능 서·논술형 평가 도입을</span> <span class="k">명시하라고 요구했다.</span></p>
       <div class="facts">
-        <span class="chip">응시 자격 정지 <b>1년 → 10년</b></span>
+        <span class="chip"><b>5대</b> 개편 과제 제시</span>
       </div>
       <ul class="sum">
-        <li><span class="k">국회 교육위원회는 12월&nbsp;2일</span> <span class="k">수능 중대 부정행위자의 응시 정지 기간을</span> <span class="k">10년으로 늘리는</span> <span class="k">고등교육법 개정안을 의결했다.</span></li>
-        <li><span class="k">국가자격시험이 수백 개에 이르러,</span> <span class="k">시험의 규모와 정도에 따라</span> <span class="k">제한 기간을 따로 검토하고 있다.</span></li>
-        <li><span class="k">AI가 시험지를 알아보지 못하게 하는</span> <span class="k">워터마크 등</span> <span class="k">AI 기업과 함께 막는 방안도</span> <span class="k">논의된 것으로 알려졌다.</span></li>
+        <li><span class="k">12월&nbsp;5일&nbsp;경북대</span> <span class="k">추계학술대회에서</span> <span class="k">'수능 평가체제 개편에 관한</span> <span class="k">성명서'를 발표했다.</span></li>
+        <li><span class="k">선다형 중심 수능으로는</span> <span class="k">2022&nbsp;개정 교육과정이</span> <span class="k">목표로 하는 탐구·논증</span> <span class="k">역량을 평가하기</span> <span class="k">어렵다고 지적했다.</span></li>
+        <li><span class="k">내신과 수능의</span> <span class="k">절대평가 전환 등</span> <span class="k">5대&nbsp;개편 과제를</span> <span class="k">내놓았다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203204804333" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206142504231" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">학교 시험 'AI 커닝' 단속…</span> <span class="k">교사 93.7%</span> <span class="k">"민원·소송이 부담"</span></h3>
-      <div class="meta"><b>세계일보</b> · 2026.12.04</div>
-      <p class="lead"><span class="k">전교조 전북지부 조사에서</span> <span class="k">중·고교 교사 대부분이</span> <span class="k">스마트기기 부정행위를 적발·처리할 때</span> <span class="k">민원이나 법적 분쟁이 걱정된다고 답했다.</span></p>
-      <div class="facts">
-        <span class="chip">응답 교사 <b>174명</b></span>
-        <span class="chip">분쟁 부담 느낌 <b>93.7%</b></span>
-        <span class="chip">감독 인력 배치 어려움 <b>75.9%</b></span>
-      </div>
+      <h3><span class="k">'AI로 내신 1등급' 게시글…</span> <span class="k">학교 "허위",</span> <span class="k">경찰은 수사 계속</span></h3>
+      <div class="meta"><b>서울경제</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">충남의 한 고교</span> <span class="k">내신 시험 AI 부정행위</span> <span class="k">게시글을 두고</span> <span class="k">학교는 허위라고 밝혔지만,</span> <span class="k">경찰은 수사를 이어간다.</span></p>
       <ul class="sum">
-        <li><span class="k">전북교육청은 132개&nbsp;고교에</span> <span class="k">금속탐지기 396대를 보내고</span> <span class="k">전수검사와 전자기기 수거 등을 하도록 했다.</span></li>
-        <li><span class="k">소매·옷깃·귀 주변까지 살피는 검사가</span> <span class="k">부적절하다는 응답이 66.7%로,</span> <span class="k">학생을 잠재적 부정행위자로 본다는</span> <span class="k">우려가 컸다.</span></li>
-        <li><span class="k">중학교는 감독 인력을 배치할 수 있다는 응답이</span> <span class="k">4.5%에 그쳐,</span> <span class="k">현장 지원이 필요하다는 목소리가 나온다.</span></li>
+        <li><span class="k">11월&nbsp;30일</span>&nbsp;<span class="k">'내신냥이'라는 작성자가</span> <span class="k">AI로 수학을 뺀</span> <span class="k">전 과목 1등급을&nbsp;받았다는</span> <span class="k">글을 올렸다.</span></li>
+        <li><span class="k">학교는 글을 쓴 학생이</span> <span class="k">허위로 작성했고</span> <span class="k">부정행위를 하지 않았다고</span> <span class="k">스스로 밝혔다고 전했다.</span></li>
+        <li><span class="k">경찰은 학교 발표와 별개로</span> <span class="k">실제 부정행위 여부를</span> <span class="k">계속 수사할 방침이다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261204060257904" target="_blank">원문 보기</a>
-    </div>
-
-    <div class="card">
-      <h3><span class="k">2027년 교육부 예산</span> <span class="k">119조 2288억&nbsp;원 확정…</span> <span class="k">지방국립대 신입생 등록금 전액 지원</span></h3>
-      <div class="meta"><b>한국교육신문</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">국회가 12월&nbsp;2일</span> <span class="k">2027년 교육부 예산을</span> <span class="k">2026년 본예산보다 12.1% 늘어난</span> <span class="k">119조 2288억&nbsp;원으로 확정했다.</span></p>
-      <div class="facts">
-        <span class="chip">총예산 <b>119조 2288억 원</b></span>
-        <span class="chip">증가율 <b>12.1%</b></span>
-        <span class="chip">노후 학교시설 개선 <b>1조 원</b></span>
-      </div>
-      <ul class="sum">
-        <li><span class="k">지방교육재정교부금은</span> <span class="k">내국세에 연동하던 방식을 없애고</span> <span class="k">GDP와 학령인구 변화를 반영하는</span> <span class="k">새 계산법으로 78조 8718억&nbsp;원이 됐다.</span></li>
-        <li><span class="k">지방국립대 신입생 6만&nbsp;명의 등록금을</span> <span class="k">전액 지원하고,</span> <span class="k">지방사립대 지역인재장학금 대상은</span> <span class="k">4000명에서 3만&nbsp;명으로 늘린다.</span></li>
-        <li><span class="k">냉난방기·화장실·책걸상 등</span> <span class="k">낡은 학교시설 교체에 1조&nbsp;원이 새로 들어가고,</span> <span class="k">유아 무상교육·보육은</span> <span class="k">3세반까지 넓어진다.</span></li>
-      </ul>
-      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110276" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206181803073" target="_blank" rel="noopener">원문 보기</a>
     </div>
   </section>
 
   <section class="eng" id="eng">
-    <h2>영어교육 <small>4건</small></h2>
-
+    <h2>영어교육 <small>3건</small></h2>
     <div class="card">
-      <h3><span class="k">"모든 학생이 영어로 듣고 말하게"…</span> <span class="k">경기교육청, AI 시대 영어교육 포럼</span></h3>
-      <div class="meta"><b>경기일보</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">11월&nbsp;24일 열린 경기도교육청 포럼에서</span> <span class="k">전문가와 교사들은</span> <span class="k">학교에서 모든 학생이 영어로 말하고</span> <span class="k">개별 피드백을 받을 기회를 늘려야 한다고 제안했다.</span></p>
+      <h3><span class="k">부산영어도서관,</span> <span class="k">원어민과 함께하는</span> <span class="k">겨울방학 영어독서캠프</span></h3>
+      <div class="meta"><b>부산MBC</b> · 2026.12.04</div>
+      <p class="lead"><span class="k">초등 고학년과 중학생이</span> <span class="k">영어 원서를 읽고</span> <span class="k">원어민 교사와</span> <span class="k">토론·글쓰기를 한다.</span></p>
       <div class="facts">
-        <span class="chip">참석 교사·학부모 <b>150여 명</b></span>
+        <span class="chip"><b>2027년 1월 5~15일</b> 캠프 기간</span>
+        <span class="chip"><b>12월 9~16일</b> 선착순 신청</span>
       </div>
       <ul class="sum">
-        <li><span class="k">정규 영어 수업이 시작되는</span> <span class="k">초등 3학년부터 이미</span> <span class="k">듣기·말하기·읽기·쓰기 실력 차이가</span> <span class="k">뚜렷했다.</span></li>
-        <li><span class="k">초4 때 성취가 낮았던 학생들의 중3 평균이</span> <span class="k">성취가 높았던 학생들의 초4 평균과</span> <span class="k">비슷할 만큼 격차가 이어졌다.</span></li>
-        <li><span class="k">생성형 AI를 쓰는 수업에서는</span> <span class="k">학생이 알맞은 표현을 고르고 고친 과정까지</span> <span class="k">평가하자는 의견도 나왔다.</span></li>
+        <li><span class="k">영어 문해력과</span> <span class="k">창의적 사고력을</span> <span class="k">키우려고 마련한 캠프다.</span></li>
+        <li><span class="k">음악과 음악가를 소재로 한</span> <span class="k">영어 원서를 읽고</span> <span class="k">다양한 독후활동을 한다.</span></li>
+        <li><span class="k">12월&nbsp;9일&nbsp;오전 10시부터</span>&nbsp;<span class="k">16일까지</span>&nbsp;<span class="k">부산교육청 통합예약포털에서</span> <span class="k">신청한다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203180320411" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261204143240922" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">원어민과 2주간 영어로 대화…</span> <span class="k">서울런 겨울 영어캠프</span> <span class="k">200명&nbsp;모집</span></h3>
-      <div class="meta"><b>키즈맘</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">서울시가 서울런 회원인</span> <span class="k">초4~중3 학생 200명을 뽑아</span> <span class="k">2027년 1월&nbsp;11일부터 22일까지</span> <span class="k">한국외대와 함께 영어캠프를 연다.</span></p>
+      <h3><span class="k">증평 창의파크 작은도서관,</span> <span class="k">2027년부터</span>&nbsp;<span class="k">영어 특화 도서관으로</span></h3>
+      <div class="meta"><b>대전일보</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">AI 안내로봇을</span> <span class="k">먼저 들이는 이 도서관을</span> <span class="k">2027년부터&nbsp;영어 특화 도서관으로</span> <span class="k">운영한다.</span></p>
       <div class="facts">
-        <span class="chip">모집 인원 <b>200명</b></span>
-        <span class="chip">신청 마감 <b>12월 4일</b></span>
-        <span class="chip">반별 인원 <b>10~12명</b></span>
+        <span class="chip"><b>1대</b> AI 안내로봇 우선 실증</span>
       </div>
       <ul class="sum">
-        <li><span class="k">초등학생 140명, 중학생 60명을 뽑으며</span> <span class="k">결과는 12월&nbsp;10일 발표한다.</span></li>
-        <li><span class="k">초등반은 시립청소년센터 7곳,</span> <span class="k">중등반은 한국외대에서</span> <span class="k">원어민 강사와 영어로 대화하고</span> <span class="k">체험 활동을 한다.</span></li>
-        <li><span class="k">서울런은 초등 1~6학년 문해력 프로그램을</span> <span class="k">처음 선보이는 등</span> <span class="k">겨울방학 프로그램 8종을 운영한다.</span></li>
+        <li><span class="k">로봇은 책 검색,</span> <span class="k">서가 안내,</span> <span class="k">대출·반납을</span> <span class="k">한 번에 돕는다.</span></li>
+        <li><span class="k">AI 로봇 체험과</span> <span class="k">영어 독서환경을 묶어</span> <span class="k">어린이들이 영어에</span> <span class="k">흥미를 갖게 할 계획이다.</span></li>
+        <li><span class="k">2027년에는&nbsp;증평군립도서관에도</span> <span class="k">로봇 1대를&nbsp;더 둔다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203140239115" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206162406857" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">경북교육청연구원,</span> <span class="k">대안교육기관까지</span> <span class="k">원어민 화상영어 넓혀</span></h3>
-      <div class="meta"><b>국제i저널</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">경상북도교육청연구원이</span> <span class="k">2026학년도 2학기부터</span> <span class="k">화상영어 교실 수업을</span> <span class="k">대안교육 위탁기관 등 11곳으로 확대했다.</span></p>
+      <h3><span class="k">인천동아시아국제교육원,</span> <span class="k">교직원 영어책</span> <span class="k">독서연수 운영</span></h3>
+      <div class="meta"><b>웹이코노미</b> · 2026.12.04</div>
+      <p class="lead"><span class="k">교직원들이 영어 원서를</span> <span class="k">함께 읽으며</span> <span class="k">다양한 언어·문화 배경을 가진</span> <span class="k">학생을 이해하는 시간을 가졌다.</span></p>
       <div class="facts">
-        <span class="chip">새로 참여한 기관 <b>11곳</b></span>
-        <span class="chip">대안교육 위탁기관 <b>8곳</b></span>
+        <span class="chip"><b>12명</b> 참여 교직원</span>
+        <span class="chip"><b>5회</b> 연수</span>
+        <span class="chip"><b>3권</b> 영어 원서</span>
       </div>
       <ul class="sum">
-        <li><span class="k">일반학교 외에</span> <span class="k">대안교육 위탁기관 8곳, 마을학교 2곳,</span> <span class="k">대안학교 1곳이 참여했다.</span></li>
-        <li><span class="k">학생들은 원어민 교사와 실시간으로 대화하며</span> <span class="k">일상 영어 표현과</span> <span class="k">여러 나라의 문화를 배웠다.</span></li>
-        <li><span class="k">참여 학생들은 영어를 잘하고 싶다는</span> <span class="k">새 목표가 생겼다고 했고,</span> <span class="k">지도교사들도 적극적인 참여를</span> <span class="k">좋게 평가했다.</span></li>
+        <li><span class="k">9월부터&nbsp;12월까지</span>&nbsp;<span class="k">교직원 12명이</span>&nbsp;<span class="k">5회에&nbsp;걸쳐 참여했다.</span></li>
+        <li><span class="k">'엘 데포' 등</span> <span class="k">세 권의 책을 읽고</span> <span class="k">경험을 나눴다.</span></li>
+        <li><span class="k">다국어 역량을 높이고</span> <span class="k">학생·학부모 이야기에</span> <span class="k">공감하는 계기로</span> <span class="k">삼으려는 연수다.</span></li>
       </ul>
-      <a class="btn" href="https://www.iij.co.kr/news/articleView.html?idxno=397942" target="_blank">원문 보기</a>
-    </div>
-
-    <div class="card">
-      <h3><span class="k">한국인이 자주 틀리는 영어 발음,</span> <span class="k">AI가 짚어 준다</span></h3>
-      <div class="meta"><b>지디넷코리아</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">AI 기업 위버스브레인이</span> <span class="k">한국인의 발음 습관에 맞춘</span> <span class="k">자체 발음평가 엔진을 고도화해</span> <span class="k">AI 튜터 '맥스AI'에 적용했다.</span></p>
-      <ul class="sum">
-        <li><span class="k">말소리를 단어와 음소 단위로 나눠</span> <span class="k">문장 정확도, 음소별 정확도,</span> <span class="k">단어 강세를 각각 점수로 매긴다.</span></li>
-        <li><span class="k">'f'와 'v', 'r'과 'l'처럼</span> <span class="k">한국인이 헷갈리는 발음과</span> <span class="k">단어 끝 자음을 빼먹는 습관을 집중 분석해</span> <span class="k">고치는 방법을 바로 알려 준다.</span></li>
-        <li><span class="k">'워러(water)'처럼</span> <span class="k">사전이 인정하는 발음은 오류로 보지 않으며,</span> <span class="k">2027년에는 월별 발음 변화를 보는</span> <span class="k">대시보드를 더할 계획이다.</span></li>
-      </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203190636356" target="_blank">원문 보기</a>
+      <a class="btn" href="https://www.webeconomy.co.kr/news/articleView.html?idxno=2404039" target="_blank" rel="noopener">원문 보기</a>
     </div>
   </section>
 
   <section class="subj" id="subj">
     <h2>교과 소식 <small>5건</small></h2>
-
     <div class="card">
-      <h3><span class="k">경기교육청,</span> <span class="k">고교 선택과목 19개</span> <span class="k">'성취평가 도구' 보급</span></h3>
-      <div class="meta"><b>경인방송</b> · 2026.12.03 <span class="tag">고등 · 전 교과</span></div>
-      <p class="lead"><span class="k">경기도교육청이 바뀐 교육과정에 맞춰</span> <span class="k">고등학교 일반·융합 선택과목 19개의</span> <span class="k">평가 문항과 채점 기준 예시를 만들어</span> <span class="k">학교에 보급한다.</span></p>
+      <h3><span class="k">중3&nbsp;수학 기초학력 미달</span> <span class="k">14.9%…</span> <span class="k">학생 줄어도</span> <span class="k">학습지원 수요는 여전</span></h3>
+      <div class="meta"><b>한국교육신문</b> · 2026.12.04 · <span class="tag">중·고 · 국어·수학</span></div>
+      <p class="lead"><span class="k">2015~2025년</span>&nbsp;<span class="k">국가수준 학업성취도 평가에서</span> <span class="k">중·고교 기초학력 미달 비율이</span> <span class="k">전반적으로 올랐다.</span></p>
       <div class="facts">
-        <span class="chip">대상 과목 <b>19개</b></span>
+        <span class="chip"><b>14.9%</b> 중3 수학 미달</span>
+        <span class="chip"><b>10.8%</b> 중3 국어 미달</span>
+        <span class="chip"><b>11.6%</b> 고2 수학 미달</span>
       </div>
       <ul class="sum">
-        <li><span class="k">국어(문학), 수학(대수), 영어Ⅰ을 비롯해</span> <span class="k">사회·과학·체육·예술·정보·제2외국어</span> <span class="k">과목까지 포함됐다.</span></li>
-        <li><span class="k">성취기준에 근거한 정기시험 문항,</span> <span class="k">수행평가 과제와 채점 기준,</span> <span class="k">분할점수 예시를 담았다.</span></li>
-        <li><span class="k">2025년 공통과목 중심 자료에 이어</span> <span class="k">선택과목으로 넓힌 것으로,</span> <span class="k">도교육청 누리집에서 내려받을 수 있다.</span></li>
+        <li><span class="k">한국교육개발원</span> <span class="k">'교육정책포럼' 11월호</span>&nbsp;<span class="k">분석 결과다.</span></li>
+        <li><span class="k">중3&nbsp;국어 미달 비율은</span> <span class="k">2015년&nbsp;2.6%에서</span>&nbsp;<span class="k">2025년&nbsp;10.8%로</span>&nbsp;<span class="k">4배&nbsp;이상 높아졌다.</span></li>
+        <li><span class="k">학생 수가 아니라</span> <span class="k">지원이 필요한 학생 비율을 보고</span> <span class="k">재정·인력을 나눠야 한다는</span> <span class="k">제언이 나왔다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203164149279" target="_blank">원문 보기</a>
+      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110310" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">대구교육청,</span> <span class="k">고교-대학 연계 학점 과목에</span> <span class="k">교육학·반도체 추가</span></h3>
-      <div class="meta"><b>한국교육신문</b> · 2026.12.03 <span class="tag">고등 · 교육학·반도체</span></div>
-      <p class="lead"><span class="k">대구교육청이 대구교대·영남이공대와 협약을 맺고,</span> <span class="k">고등학생이 대학 과목을 듣고</span> <span class="k">학점을 인정받는 과목을</span> <span class="k">교육학과 반도체 분야로 넓힌다.</span></p>
+      <h3><span class="k">'서울런' 겨울방학 프로그램에</span> <span class="k">초등 문해력 교육</span> <span class="k">첫 도입</span></h3>
+      <div class="meta"><b>헤럴드경제</b> · 2026.12.06 · <span class="tag">초등 · 국어</span></div>
+      <p class="lead"><span class="k">서울시가 초등 1~6학년에게</span>&nbsp;<span class="k">학년별 맞춤 문해력 교육을</span> <span class="k">처음 선보인다.</span></p>
       <div class="facts">
-        <span class="chip">참여 대학 <b>4곳 → 6곳</b></span>
-        <span class="chip">운영 과목 <b>17개</b></span>
-        <span class="chip">누적 수강 <b>292명</b></span>
+        <span class="chip"><b>1~6학년</b> 대상</span>
+        <span class="chip"><b>2027년 3월</b> 정규 운영 계획</span>
       </div>
       <ul class="sum">
-        <li><span class="k">대학 과목을 이수하면 고교 학점으로,</span> <span class="k">그 대학에 진학하면</span> <span class="k">대학 학점으로도 인정받는 제도다.</span></li>
-        <li><span class="k">대구교대는 교육학,</span> <span class="k">영남이공대는 반도체 과목을 개발해</span> <span class="k">2027학년도 1학기부터 운영한다.</span></li>
-        <li><span class="k">수업의 3분의&nbsp;2 이상 출석하면 이수로 인정하며,</span> <span class="k">대학이 매긴 평가 결과는</span> <span class="k">학교생활기록부에 적지 않는다.</span></li>
+        <li><span class="k">읽기·이해·표현 능력을</span> <span class="k">키우는 교육으로,</span> <span class="k">1~2학년은&nbsp;도서관 대면,</span> <span class="k">3~6학년은&nbsp;온라인 수업이다.</span></li>
+        <li><span class="k">시범 운영 결과를 바탕으로</span> <span class="k">2027년&nbsp;3월부터&nbsp;인원을 늘려</span> <span class="k">정규 운영한다.</span></li>
+        <li><span class="k">겨울방학 프로그램은</span> <span class="k">2027년&nbsp;2월까지&nbsp;이어지며</span> <span class="k">영어 동행 캠프·STEM 프리스쿨</span> <span class="k">등도 열린다.</span></li>
       </ul>
-      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110281" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206073637937" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">충암초 6학년,</span> <span class="k">고유어·방언 배우며</span> <span class="k">'말의 힘' 기르다</span></h3>
-      <div class="meta"><b>한국독서교육신문</b> · 2026.12.03 <span class="tag">초등 · 국어</span></div>
-      <p class="lead"><span class="k">서울 충암초가 12월&nbsp;2일</span> <span class="k">6학년 4개&nbsp;반을 대상으로</span> <span class="k">국립국어원 '우리말 꿈터' 수업을 열어</span> <span class="k">바른 언어 습관을 함께 고민했다.</span></p>
+      <h3><span class="k">전남광주교육청,</span> <span class="k">서·논술형 평가 이끌</span> <span class="k">선도교사 320명&nbsp;위촉</span></h3>
+      <div class="meta"><b>남도일보</b> · 2026.12.06 · <span class="tag">초·중등 · 평가</span></div>
+      <p class="lead"><span class="k">30시간&nbsp;양성과정을 마친</span> <span class="k">초·중등 교사 320명이</span>&nbsp;<span class="k">'서·논술형 평가 대전환</span> <span class="k">전문가지원단'으로 활동한다.</span></p>
       <div class="facts">
-        <span class="chip">참여 <b>6학년 4개 반</b></span>
+        <span class="chip"><b>320명</b> 선도교사</span>
+        <span class="chip"><b>30시간</b> 양성과정</span>
       </div>
       <ul class="sum">
-        <li><span class="k">남을 탓하거나 조롱하는 말이</span> <span class="k">교실에 자주 오가는 것을 걱정한</span> <span class="k">담임교사의 고민에서 수업이 시작됐다.</span></li>
-        <li><span class="k">학생들은 다양한 우리말,</span> <span class="k">조상의 지혜가 담긴 말,</span> <span class="k">지역 방언을 차례로 배웠다.</span></li>
-        <li><span class="k">방언은 고쳐야 할 틀린 말이 아니라</span> <span class="k">그 지역 사람들의 삶이 담긴</span> <span class="k">소중한 우리말이라는 점을 깨달았다.</span></li>
+        <li><span class="k">학교급·학년·교과별로</span> <span class="k">팀을 꾸려 표준문항과</span> <span class="k">채점기준(루브릭),</span> <span class="k">예시답안을 직접 만들었다.</span></li>
+        <li><span class="k">앞으로 연수 강사,</span> <span class="k">권역별 컨설팅,</span> <span class="k">평가 자료 개발·보급을</span> <span class="k">맡는다.</span></li>
+        <li><span class="k">채점 전문가 양성 등</span> <span class="k">후속 심화연수도</span> <span class="k">이어진다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203170951752" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206170325598" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">스마트폰 대신 칠판 보는 교실…</span> <span class="k">경기 '폰 프리 스쿨'</span> <span class="k">1246개교 참여</span></h3>
-      <div class="meta"><b>동아일보</b> · 2026.12.04 <span class="tag">중·고 · 수업</span></div>
-      <p class="lead"><span class="k">경기도교육청이</span> <span class="k">수업과 관계없는 스마트폰 사용을 제한하는</span> <span class="k">'폰 프리 스쿨'을 넓히면서</span> <span class="k">수업 집중도가 높아졌다는 평가가 나온다.</span></p>
+      <h3><span class="k">예산 고덕중,</span> <span class="k">교과의 벽 넘은</span> <span class="k">융합수업 10년&nbsp;담은 책 펴내</span></h3>
+      <div class="meta"><b>중도일보</b> · 2026.12.07 · <span class="tag">중등 · 융합수업</span></div>
+      <p class="lead"><span class="k">교사들이 함께 설계한</span> <span class="k">융합 수업 사례를</span> <span class="k">『내 수업에서 우리 수업으로』에</span> <span class="k">담았다.</span></p>
       <div class="facts">
-        <span class="chip">참여 학교 <b>1246곳</b></span>
-        <span class="chip">선도학교 <b>300곳</b></span>
-        <span class="chip">사용 제한 필요 응답 <b>77.3%</b></span>
+        <span class="chip"><b>10년</b> 혁신학교 운영</span>
+        <span class="chip"><b>3부</b> 구성</span>
       </div>
       <ul class="sum">
-        <li><span class="k">수원 동원동우고는</span> <span class="k">등교 뒤 휴대전화를 보관함에 모아 교무실에 두며,</span> <span class="k">수업 중 알림음이 사라졌다.</span></li>
-        <li><span class="k">교육청은 일률적으로 막는 대신</span> <span class="k">학생자치회가 학교별 보관 시간과</span> <span class="k">사용 규칙을 정하게 했다.</span></li>
-        <li><span class="k">2026년 7월 교육청 조사에서</span> <span class="k">응답자 77.3%가</span> <span class="k">교내 스마트폰 사용 제한이</span> <span class="k">필요하다고 답했다.</span></li>
+        <li><span class="k">혁신학교 10년&nbsp;동안 쌓은</span> <span class="k">공동 연구와</span> <span class="k">수업 경험을 나누려고</span> <span class="k">펴냈다.</span></li>
+        <li><span class="k">융합 수업을 하게 된 배경,</span> <span class="k">실제 수업 사례,</span> <span class="k">학생 주도 활동</span> <span class="k">세 부분으로 이뤄졌다.</span></li>
+        <li><span class="k">정답을 제시하기보다</span> <span class="k">학교마다 맞는 수업을</span> <span class="k">구상하는 참고자료가</span> <span class="k">되길 기대한다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261204043440673" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261207061526587" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">매일 쓰는 '셀프플래너'로</span> <span class="k">되살아난 시골 중학교…</span> <span class="k">함안 칠성중</span></h3>
-      <div class="meta"><b>이데일리</b> · 2026.12.04 <span class="tag">중학교 · 자기주도학습</span></div>
-      <p class="lead"><span class="k">폐교 위기였던 경남 함안 칠성중이</span> <span class="k">학생이 매일 하루를 돌아보고 계획을 적는</span> <span class="k">'셀프플래너'를 쓰게 하면서</span> <span class="k">찾아오고 싶은 학교로 바뀌었다.</span></p>
+      <h3><span class="k">평가원 '미래 교육 혁신 포럼',</span> <span class="k">질문·탐구 수업 사례</span> <span class="k">한자리에</span></h3>
+      <div class="meta"><b>한국교육신문</b> · 2026.12.04 · <span class="tag">초·중·고 · 수업·평가</span></div>
+      <p class="lead"><span class="k">평가원과 교육부가</span> <span class="k">12월&nbsp;4~5일&nbsp;SETEC에서</span> <span class="k">탐구·역량 중심 수업과</span> <span class="k">성장을 돕는 평가 사례를</span> <span class="k">나눴다.</span></p>
       <div class="facts">
-        <span class="chip">2008년 전교생 <b>10명 미만</b></span>
-        <span class="chip">5년간 전교생 <b>60명 안팎</b></span>
+        <span class="chip"><b>12월 4~5일</b> 개최</span>
+        <span class="chip"><b>3가지</b> 주제</span>
       </div>
       <ul class="sum">
-        <li><span class="k">학생들은 3년 동안 매일</span> <span class="k">하교 뒤 그날을 돌아보고</span> <span class="k">다음 날 학업 계획을 적어</span> <span class="k">담임교사에게 낸다.</span></li>
-        <li><span class="k">교사는 계획서마다 의견을 달아 주고,</span> <span class="k">공부와 친구 관계 고민까지 살피며</span> <span class="k">수시로 상담한다.</span></li>
-        <li><span class="k">인근 창원에서도</span> <span class="k">자녀를 보내려는 학부모가 늘어</span> <span class="k">5년 동안 전교생 60명 안팎을</span> <span class="k">꾸준히 유지하고 있다.</span></li>
+        <li><span class="k">질문 중심 수업,</span> <span class="k">수업혁신사례연구대회,</span> <span class="k">IB 프로그램의</span> <span class="k">성과를 공유했다.</span></li>
+        <li><span class="k">김상균 경희대 교수가</span> <span class="k">'AI 이후 인간의 의미,</span> <span class="k">그리고 교육의 역할'로</span> <span class="k">기조강연을 했다.</span></li>
+        <li><span class="k">교원이 모의 수업 상황에서</span> <span class="k">역량을 진단하는</span> <span class="k">시스템 체험관도</span> <span class="k">운영했다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261204061230085" target="_blank">원문 보기</a>
+      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110312" target="_blank" rel="noopener">원문 보기</a>
     </div>
   </section>
 
   <section class="ai" id="ai">
     <h2>AI 교육 <small>4건</small></h2>
-
     <div class="card">
-      <h3><span class="k">"AI 사용법보다 생각하는 힘"…</span> <span class="k">평가원, AI 소양 교육 자료 발간</span></h3>
-      <div class="meta"><b>한국교육신문</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">한국교육과정평가원이</span> <span class="k">AI의 원리와 한계를 이해하고</span> <span class="k">결과를 따져 보는 'AI 소양 교육'을 강조한 자료를</span> <span class="k">12월&nbsp;3일 펴냈다.</span></p>
+      <h3><span class="k">대학생,</span> <span class="k">2027년&nbsp;3월부터</span>&nbsp;<span class="k">AI 구독료 부담 던다…</span> <span class="k">정부 200억&nbsp;원 지원</span></h3>
+      <div class="meta"><b>경향신문</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">교육부가 '대학생 AI 공동구독</span> <span class="k">지원 사업'으로</span> <span class="k">생성형 AI 구독료를</span> <span class="k">정부와 대학이 나눠 낸다.</span></p>
       <div class="facts">
-        <span class="chip">AI 소양 내용 체계 <b>4개 영역</b></span>
+        <span class="chip"><b>200억 원</b> 정부 지원</span>
+        <span class="chip"><b>167곳</b> 참여 의사 대학</span>
+        <span class="chip"><b>82.3%</b> 응답 대학 중 비율</span>
       </div>
       <ul class="sum">
-        <li><span class="k">탐구 과정까지 AI에 맡기면</span> <span class="k">학생이 생각을 기계에 미루는</span> <span class="k">'인지적 오프로딩'이 생길 수 있다고 짚었다.</span></li>
-        <li><span class="k">평가원의 AI 소양 내용은</span> <span class="k">이해·협업·공존·융합 4개&nbsp;영역으로,</span> <span class="k">OECD·유네스코 등</span> <span class="k">국제 흐름과 맞춰 짰다.</span></li>
-        <li><span class="k">디지털 기기 없이</span> <span class="k">AI의 '환각'을 체험하는 수업 모형 등</span> <span class="k">학교와 가정에서 쓸 방법도 담았다.</span></li>
+        <li><span class="k">여러 대학이 협의체를 꾸려</span> <span class="k">AI 업체와 공동구독 계약을 맺고</span> <span class="k">비용을 나눠 낸다.</span></li>
+        <li><span class="k">학부생과 석박사 과정생이</span> <span class="k">대상이며,</span> <span class="k">경영위기대학 등은</span> <span class="k">제외된다.</span></li>
+        <li><span class="k">재정이 어려운</span> <span class="k">지방 소규모 사립대일수록</span> <span class="k">정부 지원 비중을</span> <span class="k">높일 방침이다.</span></li>
       </ul>
-      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110282" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206205230324" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">교사가 만든 웹앱으로 AI 수업…</span> <span class="k">장애학생 맞춤 수업 사례</span> <span class="k">6건&nbsp;공유</span></h3>
-      <div class="meta"><b>뉴스1</b> · 2026.12.04</div>
-      <p class="lead"><span class="k">국립특수교육원과 네이버 커넥트재단이</span> <span class="k">12월&nbsp;5일 네이버 스퀘어 역삼에서</span> <span class="k">장애학생 AI 수업 사례를 나누는</span> <span class="k">세미나를 연다.</span></p>
+      <h3><span class="k">교육부·과기정통부 AI 인재 TF…</span> <span class="k">초·중학교부터 대학까지</span> <span class="k">국가 전략 세운다</span></h3>
+      <div class="meta"><b>전자신문</b> · 2026.12.04</div>
+      <p class="lead"><span class="k">두 부처가 12월&nbsp;4일</span>&nbsp;<span class="k">차관 공동 주재 회의에서</span> <span class="k">학교부터 대학까지 잇는</span> <span class="k">AI 인재양성 전략을 논의했다.</span></p>
       <div class="facts">
-        <span class="chip">수업 사례 <b>6건</b></span>
-        <span class="chip">참석 예정 <b>130여 명</b></span>
+        <span class="chip"><b>2차</b> AI 인재양성 협력 TF 회의</span>
       </div>
       <ul class="sum">
-        <li><span class="k">장애 유형별 AI 활용 수업,</span> <span class="k">특수학교 중학생 대상 AI 활용·윤리 수업 등이</span> <span class="k">소개된다.</span></li>
-        <li><span class="k">한 초등교사는</span> <span class="k">직접 만든 웹앱으로</span> <span class="k">AI 수업을 어떻게 바꿨는지 발표한다.</span></li>
-        <li><span class="k">행사장에서는 '배움톡', '열린배움터' 같은</span> <span class="k">특수교육용 디지털 자료를</span> <span class="k">직접 써 볼 수 있다.</span></li>
+        <li><span class="k">초·중학교부터 대학까지</span> <span class="k">아우르는 국가 AI 인재양성</span> <span class="k">전략을 세우기로 했다.</span></li>
+        <li><span class="k">부처별 대학 AI 인재양성</span> <span class="k">사업도 서로 이어</span> <span class="k">교육·연구 협력을 강화한다.</span></li>
+        <li><span class="k">학생용·교사용으로 나눈</span> <span class="k">'초·중등 생성형 AI 활용 가이드'는</span> <span class="k">2026년&nbsp;안에 확정해</span> <span class="k">학교에 배포한다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261204060222812" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261204190030117" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">이용률 낮은 충북 학습 플랫폼 '다채움',</span> <span class="k">예산 31%&nbsp;깎였다</span></h3>
-      <div class="meta"><b>연합뉴스</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">충북도의회 교육위원회가</span> <span class="k">12월&nbsp;3일 2027년 충북교육청 예산을 심사하며</span> <span class="k">이용률 저조 논란을 빚은</span> <span class="k">교수학습 플랫폼 '다채움' 예산을 크게 줄였다.</span></p>
+      <h3><span class="k">퇴계원고,</span> <span class="k">AI로 수업·업무·평가 바꾼</span> <span class="k">1년&nbsp;노하우 공유</span></h3>
+      <div class="meta"><b>일간투데이</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">AI·디지털 선도학교 퇴계원고가</span> <span class="k">교사들이 만든 수업 자료와</span> <span class="k">업무 도구를 한 사이트에 모아</span> <span class="k">공개했다.</span></p>
       <div class="facts">
-        <span class="chip">다채움 예산 삭감률 <b>30.8%</b></span>
-        <span class="chip">에듀테크·생성형 AI 보급 <b>4억 원 삭감</b></span>
+        <span class="chip"><b>90여 명</b> 참석 교원</span>
+        <span class="chip"><b>4개</b> 선택 강좌</span>
+        <span class="chip"><b>9명</b> 서·논술형 평가 연구 교사</span>
       </div>
       <ul class="sum">
-        <li><span class="k">도교육청이 요구한</span> <span class="k">다채움 관련 예산 71억여&nbsp;원 가운데</span> <span class="k">21억여&nbsp;원이 깎였다.</span></li>
-        <li><span class="k">다채움 운영관리 14억여&nbsp;원,</span> <span class="k">영어학습서비스 1억 2천만&nbsp;원,</span> <span class="k">에듀테크·생성형 AI 보급 4억&nbsp;원 등</span> <span class="k">5개&nbsp;사업이 포함됐다.</span></li>
-        <li><span class="k">교육위가 12월&nbsp;3일 깎은 예산은</span> <span class="k">모두 14건, 41억여&nbsp;원이다.</span></li>
+        <li><span class="k">12월&nbsp;3일&nbsp;성과공유회에</span> <span class="k">서울·하남·남양주</span> <span class="k">초·중·고 교원들이</span> <span class="k">참석했다.</span></li>
+        <li><span class="k">채점은 교사가 맡고</span> <span class="k">AI는 교차 검토와</span> <span class="k">기록 보조에만 썼다.</span></li>
+        <li><span class="k">'이름과 성적은 가린 뒤</span> <span class="k">AI에 넣는다'는</span> <span class="k">원칙도 세웠다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203185706121" target="_blank">원문 보기</a>
+      <a class="btn" href="https://www.dtoday.co.kr/news/articleView.html?idxno=808753" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">"내 수능 점수로 어디 갈까"…</span> <span class="k">네이버 AI 검색,</span> <span class="k">정시 환산점수 계산</span></h3>
-      <div class="meta"><b>뉴시스</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">네이버가 12월&nbsp;3일부터</span> <span class="k">AI 대화형 검색 'AI탭'에서</span> <span class="k">대학·학과별 정시 환산점수를 계산하고</span> <span class="k">지원 후보를 비교하는 기능을 열었다.</span></p>
-      <div class="facts">
-        <span class="chip">수능 뒤 입시 검색량 <b>78.3% 증가</b></span>
-      </div>
+      <h3><span class="k">"AI에 답을 묻지 말고</span> <span class="k">반박하게 하라"…</span> <span class="k">미국 대학 교수의 수업 실험</span></h3>
+      <div class="meta"><b>뉴스1</b> · 2026.12.07</div>
+      <p class="lead"><span class="k">AI를 정답 도구가 아닌</span> <span class="k">토론 상대로 쓰면</span> <span class="k">사고력과 수업 참여가</span> <span class="k">높아진다는 실험 결과가</span> <span class="k">소개됐다.</span></p>
       <ul class="sum">
-        <li><span class="k">가채점 점수를 넣고 물어보면</span> <span class="k">대학별 반영 방식으로 계산해</span> <span class="k">예상 기준점과 비교해 준다.</span></li>
-        <li><span class="k">가채점 단계에서는</span> <span class="k">원점수를 예상 점수로 바꿔 계산하므로,</span> <span class="k">실제 성적표가 나오면</span> <span class="k">결과가 달라질 수 있다.</span></li>
-        <li><span class="k">예상 기준점도</span> <span class="k">자료를 확보한 대학에 한해 주는 추정치라</span> <span class="k">참고용으로 써야 한다.</span></li>
+        <li><span class="k">댄 왕 컬럼비아대</span> <span class="k">경영대학원 교수가</span> <span class="k">12월&nbsp;4일&nbsp;블룸버그</span> <span class="k">비즈니스위크 기고에서 밝혔다.</span></li>
+        <li><span class="k">학생이 먼저 자기 생각을 쓰고,</span> <span class="k">AI에 가장 강한 반대 논거를</span> <span class="k">요구해 답을 보완하는 방식이다.</span></li>
+        <li><span class="k">글로 대화할 때보다</span> <span class="k">말로 논쟁할 때</span> <span class="k">창의적 사고가</span> <span class="k">더 활발했다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203171916208" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261207061104529" target="_blank" rel="noopener">원문 보기</a>
     </div>
   </section>
 
   <section class="new" id="new">
     <h2>최신 AI 소식 <small>5건</small></h2>
-
     <div class="card">
-      <h3><span class="k">챗GPT 유료 이용자 1억&nbsp;명 돌파…</span> <span class="k">AI 비서 '닷츠',</span> <span class="k">월 20달러 요금제로 확대</span></h3>
-      <div class="meta"><b>이데일리</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">오픈AI가</span> <span class="k">챗GPT 유료 구독자 1억&nbsp;명 돌파를 알리며,</span> <span class="k">알아서 일하는 AI 에이전트 '닷츠'를</span> <span class="k">월 20달러 플러스 요금제에도 열었다.</span></p>
+      <h3><span class="k">무료 대국민 AI</span> <span class="k">'모두의 AI',</span> <span class="k">12월&nbsp;15일&nbsp;출시</span></h3>
+      <div class="meta"><b>뉴스1</b> · 2026.12.07</div>
+      <p class="lead"><span class="k">SK텔레콤·KT·카카오가</span> <span class="k">국산 AI 모델 기반</span> <span class="k">챗봇을 전 국민에게</span> <span class="k">무료로 내놓는다.</span></p>
       <div class="facts">
-        <span class="chip">유료 구독자 <b>1억 명</b></span>
-        <span class="chip">주간 이용자 <b>12억 명</b></span>
-        <span class="chip">닷츠 최소 이용료 <b>월 20달러</b></span>
+        <span class="chip"><b>12월 15일</b> 출시</span>
+        <span class="chip"><b>500만 명</b> 월간 이용자 목표</span>
       </div>
       <ul class="sum">
-        <li><span class="k">닷츠는 이용자가 접속하지 않아도</span> <span class="k">요금 비교, 환불 가능 여부 확인,</span> <span class="k">일정 알림 같은 일을</span> <span class="k">먼저 찾아 처리한다.</span></li>
-        <li><span class="k">한국에도 차례로 적용되며</span> <span class="k">올리브영·무신사·컬리 등과 연동해</span> <span class="k">상품을 비교하고 장바구니에 담아 준다.</span> <span class="k">결제는 이용자가 직접 한다.</span></li>
-        <li><span class="k">국내에서는 SK텔레콤·카카오·KT 등이 만든</span> <span class="k">무료 AI 서비스 '모두의 AI'가</span> <span class="k">12월&nbsp;15일 나올 예정이다.</span></li>
+        <li><span class="k">범용 AI 챗봇은</span> <span class="k">이용량 제한 없이</span> <span class="k">무료로 쓸 수 있다.</span></li>
+        <li><span class="k">서비스 이름은</span> <span class="k">SK텔레콤 '에이닷올',</span> <span class="k">KT '이음큐브',</span> <span class="k">카카오 '톡톡박사'다.</span></li>
+        <li><span class="k">공공 AI 에이전트 등</span> <span class="k">공공 서비스 연계를</span> <span class="k">차별점으로 내세운다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203180830637" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261207053106906" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">구글,</span> <span class="k">0.39초 만에 답하는 음성 AI</span> <span class="k">'제미나이4 라이브' 공개</span></h3>
-      <div class="meta"><b>전자신문</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">구글이 첫 음성 응답 시간을</span> <span class="k">0.39초로 줄이고,</span> <span class="k">카메라로 상황을 보고 먼저 말을 거는</span> <span class="k">음성 AI 모델을 내놓았다.</span></p>
-      <div class="facts">
-        <span class="chip">첫 응답 시간 <b>0.39초</b></span>
-        <span class="chip">실시간 통역 <b>70개 이상 언어</b></span>
-        <span class="chip">음성 업무 평가 <b>65.1% → 79.6%</b></span>
-      </div>
+      <h3><span class="k">AI 비서가 건 상담 전화,</span> <span class="k">노동부 고객센터는</span> <span class="k">제한한다</span></h3>
+      <div class="meta"><b>경향신문</b> · 2026.12.07</div>
+      <p class="lead"><span class="k">고용노동부가</span> <span class="k">AI 비서 전화에는</span> <span class="k">챗봇을 먼저 안내하고,</span> <span class="k">개인 민원은 상담을 끝내도록</span> <span class="k">임시 지침을 만들었다.</span></p>
       <ul class="sum">
-        <li><span class="k">이전 모델은 첫 응답까지 1초 넘게 걸렸고,</span> <span class="k">새 모델은 쉬운 질문엔 빨리,</span> <span class="k">어려운 일엔 깊이 생각하도록</span> <span class="k">조절할 수 있다.</span></li>
-        <li><span class="k">함께 나온 '제미나이4 라이브 트랜스레이트'는</span> <span class="k">70개 이상 언어를 실시간 통역하며,</span> <span class="k">통역 시작 시간을 2초 미만으로 줄였다.</span></li>
-        <li><span class="k">AI가 만든 목소리에는</span> <span class="k">귀에 들리지 않는 워터마크 '신스ID'를 넣어</span> <span class="k">구별할 수 있게 했다.</span></li>
+        <li><span class="k">상담원은 AI 비서에게</span> <span class="k">챗봇과 'AI 노동법 상담'을</span> <span class="k">안내해야 한다.</span></li>
+        <li><span class="k">기본 법령 문의는 답하되,</span> <span class="k">개인정보나 사실관계 확인이</span> <span class="k">필요하면 상담을 끝낸다.</span></li>
+        <li><span class="k">이용자 대신 전화하는</span> <span class="k">AI 비서가 늘면서</span> <span class="k">상담원 고충이 커진 데 따른</span> <span class="k">조치다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203222532819" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261207060603461" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">챗GPT에 말하면 발표자료 완성…</span> <span class="k">미리캔버스 'AI 커넥터' 출시</span></h3>
-      <div class="meta"><b>머니투데이</b> · 2026.12.03</div>
-      <p class="lead"><span class="k">디자인 플랫폼 미리캔버스가</span> <span class="k">챗GPT·클로드 같은 AI 대화창에서</span> <span class="k">발표자료·카드뉴스·포스터를 바로 만드는</span> <span class="k">'AI 커넥터'를 내놓았다.</span></p>
+      <h3><span class="k">코딩 몰라도 게임 만든다…</span> <span class="k">구글, AI 게임 제작 도구</span> <span class="k">'필로포트' 공개</span></h3>
+      <div class="meta"><b>동아일보</b> · 2026.12.07</div>
+      <p class="lead"><span class="k">글이나 그림으로 설명하면</span> <span class="k">'제미나이 4' 기반 AI가</span> <span class="k">2D·3D&nbsp;게임의 코드와 그래픽을</span> <span class="k">만들어 준다.</span></p>
       <div class="facts">
-        <span class="chip">초안부터 다운로드까지 <b>약 9분</b></span>
-        <span class="chip">기존 편집기 방식 <b>약 73분</b></span>
+        <span class="chip"><b>7개국</b> 우선 제공</span>
+        <span class="chip"><b>18세</b> 이상 이용</span>
       </div>
       <ul class="sum">
-        <li><span class="k">만들 내용을 입력하면</span> <span class="k">AI가 구조를 짜고 어울리는 템플릿을 추천해</span> <span class="k">디자인 초안을 완성한다.</span></li>
-        <li><span class="k">메모·회의록이나 PPTX·PDF·CSV 파일을 넣으면</span> <span class="k">요점을 추리고</span> <span class="k">표와 숫자를 차트로 바꿔 준다.</span></li>
-        <li><span class="k">간단한 수정은 대화창에서 바로,</span> <span class="k">큰 수정은 미리캔버스 편집기로 옮겨</span> <span class="k">직접 다듬을 수 있다.</span></li>
+        <li><span class="k">게임 화면에 동그라미를 그려</span> <span class="k">고칠 부분을</span> <span class="k">AI에 요청할 수 있다.</span></li>
+        <li><span class="k">완성한 게임 주소를 공유하면</span> <span class="k">다른 사람이 즐기거나</span> <span class="k">새 게임을 만들 수 있다.</span></li>
+        <li><span class="k">한국은 대기 신청만 받고 있고</span> <span class="k">출시 시점은</span> <span class="k">정해지지 않았다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261203200122407" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261207003218307" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">"덜 똑똑해도 빠르게"…</span> <span class="k">아마존 AI 모델 '에르고',</span> <span class="k">허깅페이스 인기 1위</span></h3>
-      <div class="meta"><b>이데일리</b> · 2026.12.04</div>
-      <p class="lead"><span class="k">아마존웹서비스(AWS)가 공개한</span> <span class="k">오픈웨이트 AI 모델 '에르고'가</span> <span class="k">공개 이틀 만에 AI 모델 공유 사이트</span> <span class="k">허깅페이스 인기 순위 1위에 올랐다.</span></p>
+      <h3><span class="k">앤트로픽,</span> <span class="k">'클로드 페이블 5.2'보다</span>&nbsp;<span class="k">강한 미공개 모델 2종&nbsp;확보</span></h3>
+      <div class="meta"><b>이데일리</b> · 2026.12.07</div>
+      <p class="lead"><span class="k">앤트로픽이 공개한 성능 지수에서</span> <span class="k">9월·11월&nbsp;내부 모델이</span> <span class="k">현재 최고 모델보다</span> <span class="k">높은 점수를 받았다.</span></p>
       <div class="facts">
-        <span class="chip">등록 모델 <b>329만여 개</b> 중 1위</span>
-        <span class="chip">한 번에 처리 <b>최대 100만 토큰</b></span>
+        <span class="chip"><b>186.3점</b> 11월 내부 모델(추산)</span>
+        <span class="chip"><b>179.4점</b> 페이블 5.2</span>
       </div>
       <ul class="sum">
-        <li><span class="k">오픈웨이트 모델은</span> <span class="k">핵심 정보인 가중치를 공개해</span> <span class="k">누구나 내려받아</span> <span class="k">자기 서버에서 고쳐 쓸 수 있다.</span></li>
-        <li><span class="k">AWS는 지능보다</span> <span class="k">빠른 응답과 낮은 비용을 내세웠다.</span> <span class="k">AI 에이전트는 일 하나를 끝내려고</span> <span class="k">모델을 수십 번 부르기 때문이다.</span></li>
-        <li><span class="k">중국 업체가 이끌던 오픈웨이트 시장에</span> <span class="k">미국산 대안을 내놓았다는</span> <span class="k">평가가 나온다.</span></li>
+        <li><span class="k">재러드 카플란 공동창업자가</span> <span class="k">12월&nbsp;4일&nbsp;공식 연구 블로그에</span> <span class="k">성능 지수 변화를 공개했다.</span></li>
+        <li><span class="k">그래프로 추산하면</span> <span class="k">11월&nbsp;모델은</span> <span class="k">페이블 5.2보다&nbsp;6.9점&nbsp;높다.</span></li>
+        <li><span class="k">AI가 다음 AI 개발을</span> <span class="k">앞당길 수 있어,</span> <span class="k">선두 기업들은 개발 속도 조절과</span> <span class="k">안전성을 논의하고 있다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261204034332157" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261207061733616" target="_blank" rel="noopener">원문 보기</a>
     </div>
-
     <div class="card">
-      <h3><span class="k">중국 미니맥스,</span> <span class="k">중국산 AI 칩에 맞춘 'M4' 공개…</span> <span class="k">주가 19%&nbsp;급등</span></h3>
-      <div class="meta"><b>디지털데일리</b> · 2026.12.04</div>
-      <p class="lead"><span class="k">중국 AI 기업 미니맥스가</span> <span class="k">12월&nbsp;3일 새 기초 모델 'M4'를 공개했다.</span> <span class="k">미국이 첨단 AI 칩 접근을 더 막은 뒤</span> <span class="k">나온 중국의 첫 주요 모델이다.</span></p>
+      <h3><span class="k">네이버,</span> <span class="k">기업용 AI 'N클루'</span> <span class="k">2027년&nbsp;1월&nbsp;종료…</span> <span class="k">AI 사업 재편</span></h3>
+      <div class="meta"><b>파이낸셜뉴스</b> · 2026.12.06</div>
+      <p class="lead"><span class="k">네이버클라우드가</span> <span class="k">2024년&nbsp;12월&nbsp;내놓은</span> <span class="k">마케팅용 AI 'N클루'를</span> <span class="k">2027년&nbsp;1월&nbsp;21일&nbsp;종료한다.</span></p>
       <div class="facts">
-        <span class="chip">매개변수 <b>2조 7000억 개</b></span>
-        <span class="chip">홍콩 증시 주가 <b>19% 상승</b></span>
+        <span class="chip"><b>2027년 1월 21일</b> 서비스 종료</span>
       </div>
       <ul class="sum">
-        <li><span class="k">코딩과 에이전트 과제 등에서</span> <span class="k">중국 오픈웨이트 모델 가운데</span> <span class="k">최상위 성능을 낸다고 회사는 밝혔다.</span></li>
-        <li><span class="k">새 구조를 만들어</span> <span class="k">화웨이 '어센드 950DT' 칩에서도</span> <span class="k">효율적으로 돌아간다고 주장했다.</span></li>
-        <li><span class="k">미국은 11월&nbsp;16일</span> <span class="k">동남아 데이터센터를 거쳐</span> <span class="k">엔비디아 칩을 쓰는 길을 막는</span> <span class="k">조치를 내놓았다.</span></li>
+        <li><span class="k">N클루는 이용자 행동 데이터를</span> <span class="k">학습해 기업의 맞춤 추천과</span> <span class="k">타깃 광고를 돕던 서비스다.</span></li>
+        <li><span class="k">네이버는 2026년에</span>&nbsp;<span class="k">'클로바X'와 '큐:'도</span> <span class="k">잇따라 종료했다.</span></li>
+        <li><span class="k">검색·쇼핑 등 핵심 플랫폼에</span> <span class="k">AI를 넣는 데</span> <span class="k">힘을 모은다는 분석이다.</span></li>
       </ul>
-      <a class="btn" href="https://v.daum.net/v/20261204064616515" target="_blank">원문 보기</a>
+      <a class="btn" href="https://v.daum.net/v/20261206183234327" target="_blank" rel="noopener">원문 보기</a>
     </div>
   </section>
 
   <section class="hist" id="hist">
-    <h2>역사 속 오늘 <small>12월 4일</small></h2>
+    <h2>역사 속 오늘 <small>12월 7일</small></h2>
     <div class="card hcard">
-      <div class="year">1884<span>년</span></div>
+      <div class="year">1972<span>년</span></div>
       <div class="hbody">
-        <div class="meta"><span class="tag">한국사</span> · 12월 4일에 있었던 일</div>
-        <h3><span class="k">김옥균 등 개화파,</span> <span class="k">갑신정변을 일으키다</span></h3>
-        <p class="hdesc"><span class="k">김옥균·박영효·홍영식 등 젊은 개화파가</span> <span class="k">우리나라 첫 근대 우편 기관인</span> <span class="k">우정총국의 개국 축하 잔치를 틈타</span> <span class="k">정변을 일으켰습니다(음력 10월&nbsp;17일).</span> <span class="k">청나라의 간섭에서 벗어나</span> <span class="k">나라를 새롭게 바꾸려 했지만,</span> <span class="k">청나라 군대가 끼어들어</span> <span class="k">사흘 만에 실패해</span> <span class="k">'3일 천하'로 불립니다.</span></p>
-        <a class="hlink" href="https://mediahub.seoul.go.kr/archives/2008359" target="_blank">자세히 보기 →</a>
-        &nbsp; <a class="hlink" href="https://ko.wikipedia.org/wiki/%EA%B0%91%EC%8B%A0%EC%A0%95%EB%B3%80" target="_blank">위키백과 →</a>
+        <div class="meta"><span class="tag">세계사</span> · 12월 7일에 있었던 일</div>
+        <h3>아폴로 17호, 지구 사진 '블루 마블'을 찍다</h3>
+        <p class="hdesc">달로 향하던 아폴로 17호 우주비행사들이 우주에서 둥근 지구 전체가 보이는 사진을 찍었습니다. '푸른 구슬'이라는 뜻의 '블루 마블'로 불리는 사진입니다. 같은 날 발사된 아폴로 17호는 사람이 달에 간 마지막 아폴로 탐사였습니다. <a href="https://en.wikipedia.org/wiki/The_Blue_Marble" target="_blank" rel="noopener">[출처: 위키백과]</a></p>
+        <a class="hlink" href="https://science.nasa.gov/resource/the-blue-marble/" target="_blank" rel="noopener">자세히 보기 →</a>
       </div>
     </div>
   </section>
-
   <footer>
     <p class="contact">Contact · <a href="mailto:junghanro0121@gmail.com">junghanro0121@gmail.com</a></p>
     © <strong>Rohan Edu</strong>
